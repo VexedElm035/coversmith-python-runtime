@@ -1,0 +1,36 @@
+name: Build runtime artifacts
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            command: ./scripts/build-python.sh
+            artifact: darwin-arm64
+            path: dist/darwin-arm64
+          - os: windows-2022
+            command: .\scripts\build-python.ps1
+            artifact: windows-x86_64
+            path: dist/windows-x86_64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          activate-environment: ""
+      - name: Build standalone CLIs
+        shell: ${{ runner.os == 'Windows' && 'pwsh' || 'bash' }}
+        run: ${{ matrix.command }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coversmith-python-runtime-${{ matrix.artifact }}
+          path: ${{ matrix.path }}
+          if-no-files-found: error

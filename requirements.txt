@@ -1,0 +1,9 @@
+yt-dlp>=2026.3.17
+pyinstaller==6.16.0
+mutagen==1.47.0
+demucs==4.0.1
+soundfile==0.13.1
+torchcodec>=0.8.0
+backports.tarfile>=1.2.0
+imageio-ffmpeg>=0.6.0
+torch-directml==0.2.5.dev240914; platform_system == "Windows"

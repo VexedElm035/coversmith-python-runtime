@@ -1,0 +1,6 @@
+.DS_Store
+.conda/
+.build/
+dist/
+__pycache__/
+*.pyc
