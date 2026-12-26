@@ -20,5 +20,10 @@ function Build-Tool($Source, $Name) {
 }
 Build-Tool "stem_separator.py" "coversmith-stem-separator"
 Build-Tool "yt_downloader.py" "coversmith-yt-downloader"
+& $Conda run -p $Prefix --no-capture-output pyinstaller --noconfirm --onefile --clean --exclude-module scipy `
+  --add-data "$(Join-Path $Root 'runtime/tone_model.json');." `
+  --name "coversmith-tone-analyzer" --distpath $Out `
+  --workpath (Join-Path $Root ".build/tone/work") --specpath (Join-Path $Root ".build/tone/spec") `
+  (Join-Path $Root "runtime/tone_analyzer.py")
 & $Conda run -p $Prefix --no-capture-output python (Join-Path $Root "scripts/write-runtime-manifest.py") $Out
 Write-Host "Runtime artifacts: $Out"

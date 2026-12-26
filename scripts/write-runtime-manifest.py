@@ -11,6 +11,7 @@ suffix = ".exe" if platform.system() == "Windows" else ""
 files = {
     "stemSeparation": out / f"coversmith-stem-separator{suffix}",
     "youtubeDownload": out / f"coversmith-yt-downloader{suffix}",
+    "toneAnalysis": out / f"coversmith-tone-analyzer{suffix}",
 }
 manifest = {
     "runtimeVersion": "0.1.0",
@@ -20,6 +21,9 @@ manifest = {
     "tools": {},
 }
 for feature, path in files.items():
+    if not path.is_file():
+        print(f"Skipping {feature}: {path.name} was not built", file=sys.stderr)
+        continue
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     manifest["tools"][feature] = {"file": path.name, "version": "0.1.0", "sha256": digest}
 (out / "runtime-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

@@ -3,6 +3,7 @@ pyinstaller==6.16.0
 mutagen==1.47.0
 demucs==4.0.1
 soundfile==0.13.1
+numpy>=1.26
 torchcodec>=0.8.0
 backports.tarfile>=1.2.0
 imageio-ffmpeg>=0.6.0

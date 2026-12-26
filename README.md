@@ -26,6 +26,7 @@ dependencies, and produce platform-native artifacts under:
 dist/<platform>-<architecture>/
   coversmith-stem-separator[.exe]
   coversmith-yt-downloader[.exe]
+  coversmith-tone-analyzer[.exe]
   runtime-manifest.json
 ```
 
@@ -35,7 +36,7 @@ Coversmith application.
 
 ## Runtime protocol
 
-Both tools support `--runtime-info` and emit newline-delimited JSON on stdout.
+All tools support `--runtime-info` and emit newline-delimited JSON on stdout.
 Human-readable diagnostics go to stderr. Protocol version 1 events include
 `runtime-info`, `progress`, and `completed`.
 
@@ -50,6 +51,27 @@ Stem separation writes a complete project atomically:
 The working directory uses `.gpractice.incomplete` and is renamed only after
 all stems and a valid Coversmith `project.json` have been written. Coversmith
 therefore never indexes a partial separation.
+
+## Tone analyzer
+
+`runtime/tone_analyzer.py` splits a guitar stem into sections with a similar
+sound and looks for effects. It only reads files. Coversmith runs it for
+**Analyze Guitar**; `./scripts/build-python.sh --tone-analyzer-only` builds
+just this tool, without Torch and Demucs.
+
+```bash
+.conda/bin/python runtime/tone_analyzer.py --text --input Song.gpractice
+```
+
+It needs `numpy` and `soundfile`; the scripts in `research/` also need `scipy`
+and `coversmith-pedal-render`, built from Coversmith with
+`-DCOVERSMITH_BUILD_TOOLS=ON`. `research/train.py` rebuilds
+`runtime/tone_model.json`; `research/evaluate.py` tests on songs with known
+changes and on real stems with known effects added.
+
+Only sections, delay and tremolo are reported as findings. A delay that equals
+the beat may also be tightly repeated playing. The guesses under `unverified`
+did not hold up on real stems.
 
 ## Development with Coversmith
 
