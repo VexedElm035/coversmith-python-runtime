@@ -1,0 +1,12 @@
+numpy
+scipy
+soundfile
+librosa
+torch
+piano_transcription_inference
+matplotlib
+onnxruntime
+PyGuitarPro
+mir_eval
+# Install with --no-deps: only its bundled ONNX model is used.
+# basic-pitch==0.4.0
